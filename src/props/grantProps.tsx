@@ -77,9 +77,9 @@ const monthsFields = {
 };
 
 const grantsFA = [
-    { label: 'Name', id: 'name', },
-    { label: 'Url', id: 'link' },
-    { label: 'Notification', id: 'notification', type: 'select', options: [{ value: 'No' }, { value: 'Yes' }] },
+    { label: 'Name', id: 'name', required: true },
+    { label: 'Url', id: 'link', required: true },
+    { label: 'Notification', id: 'notification', type: 'select', options: [{ value: 'No' }, { value: 'Yes' }], required: true },
     { label: 'Description', id: 'description', multiline: true },
 ];
 

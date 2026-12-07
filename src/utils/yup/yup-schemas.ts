@@ -8,8 +8,8 @@ const performanceSchema = array().of(object({
     location: string().required('location required'),
     url: string().url('valid url needed'),
     venue: string().required('venue required'),
-    lat: number(),
-    lng: number(),
+    // lat: number(),
+    // lng: number(),
     presenter: string(),
     caption: string()
 })).min(1);
@@ -53,14 +53,14 @@ const eventSchema = object({
 
 const musicianSchema = object({
     bio: string().required('bio required'),
-    featured: number().min(0).required('featured required'),
+    // featured: number().min(0).required('featured required'),
     name: string().required('name required'),
     newTitle: string().required('instrument required'),
     chair: string(),
     firstName: string().required(),
     lastName: string().required(),
-    email: string().email(),
-    phone: string(),
+    // email: string().email(),
+    // phone: string(),
     isCurrent: number().required().oneOf([0, 1])
 });
 
@@ -129,7 +129,7 @@ const initialVideoSchema = object({
 const donationSchema = array().of(object({
     date: string().required(),
     amount: string().required(),
-    campaign: string().required().oneOf(['online', 'check', 'GoFundMe 2022']),
+    campaign: string().required().oneOf(['online', 'check', 'GoFundMe 2022', 'cash', 'Donate to Relic']),
     recognitionName: string(),
     comment: string()
 }));
@@ -323,7 +323,7 @@ const listSchema = object({
 const logSchema = object({
     date: string().required(),
     hours: number().required(),
-    description: string().required()
+    description: string()
 });
 
 const taskSchema = object({

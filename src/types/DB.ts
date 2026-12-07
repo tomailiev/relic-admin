@@ -18,15 +18,15 @@ export interface Video {
 
 export interface Musician {
     bio: string,
-    featured: number,
+    // featured: number,
     newTitle: string,
     name: string,
     pic: string,
     firstName: string,
     lastName: string,
     isCurrent: number
-    email?: string,
-    phone?: string,
+    // email?: string,
+    // phone?: string,
     id?: string,
     imgSrc?: File,
     chair?: string
@@ -250,7 +250,8 @@ export interface UserData {
     displayName: string,
     role: string,
     id?: string,
-    email: string
+    email: string,
+    orgId: string
 }
 
 export interface Status {
@@ -271,7 +272,19 @@ export interface Task {
     users: string[]
 }
 
-export type AnyItemType = Video | Musician | Event | Grant | List | Donor | Campaign | Subscriber | CSV | CSVItem | Photo | Log | Task;
+export interface StripeCharge {
+    createdAt: Timestamp,
+    donationDate: string,
+    donorEmail: string,
+    donorId: string,
+    paymentIntentId: string,
+    processedAt: Timestamp,
+    status: string,
+    stripeChargeId: string,
+    id?: string
+}
+
+export type AnyItemType = Video | Musician | Event | Grant | List | Donor | Campaign | Subscriber | CSV | CSVItem | Photo | Log | Task | StripeCharge;
 
 export type ItemTypeMap = {
     'videos': Video;
@@ -295,7 +308,9 @@ export type ItemTypeMap = {
     'operations': Operation,
     'users': UserData,
     'tasks': Task,
-    'tasksWithNewUsers': TaskWithNewUsers
+    'tasksWithNewUsers': TaskWithNewUsers,
+    'stripeCharges': StripeCharge,
+    'organizations': Organization
 };
 
 export type DeschematifiedItemTypeMap = {
@@ -320,3 +335,30 @@ export interface SubscriberCampaignStat {
     unsubscribe: boolean,
     spam: boolean
 };
+
+export interface Organization {
+    name: string,
+    slug: string,
+    id: string
+    status: 'active' | 'disabled',
+    modules: {
+        accounting: boolean,
+        cms: boolean,
+        crm: boolean,
+        email: boolean,
+        workflow: boolean
+    },
+    contact: {
+        email: string,
+        phone: string,
+        website?: string
+    },
+    branding: {
+        logoUrl?: string,
+        primaryColor: string
+    },
+    billing: {
+        stripeCustomerId: string | null
+    },
+    allowedSenders: string[]
+}

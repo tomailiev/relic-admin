@@ -85,10 +85,10 @@ const tagsFields = {
 };
 
 const subscribersFA = [
-    { label: 'First name', id: 'firstName', },
-    { label: 'Last name', id: 'lastName', },
-    { label: 'Email', id: 'email' },
-    { label: 'Status', id: 'status', type: 'select', options: [{ value: 'Unsubscribed' }, { value: 'Subscribed' }] },
+    { label: 'First name', id: 'firstName', required: true },
+    { label: 'Last name', id: 'lastName', required: true },
+    { label: 'Email', id: 'email', required: true },
+    { label: 'Status', id: 'status', type: 'select', options: [{ value: 'Unsubscribed' }, { value: 'Subscribed' }], required: true },
     { label: 'Location', id: 'location', },
 ];
 

@@ -28,8 +28,8 @@ const fields = {
 };
 
 const textFA = [
-    { label: 'Title', id: 'key' },
-    { label: 'Value', id: 'value', multiline: true }
+    { label: 'Title', id: 'key', required: true },
+    { label: 'Value', id: 'value', multiline: true, required: true }
 ];
 
 const textProps: ItemWithFields = {
