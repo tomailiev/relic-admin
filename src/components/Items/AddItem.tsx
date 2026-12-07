@@ -1,4 +1,4 @@
-import { Box, Button, Paper, Step, StepLabel, Stepper } from "@mui/material"
+import { Box, Button, Paper, Step, StepLabel, Stepper, Typography } from "@mui/material"
 import { useContext, useEffect, useState } from "react";
 import { useActionData, useLocation, useSubmit } from "react-router-dom";
 import ErrorContext, { AppErrorType } from "../../context/ErrorContext";
@@ -185,6 +185,9 @@ const AddItem = (itemProps: ItemWithAllProps) => {
 
     return (
         <Box m={4}>
+            <Box width={'100%'} textAlign={'center'} mb={4}>
+                <Typography variant="h4">New {itemProps.itemType.substring(0, itemProps.itemType.length - 1)}</Typography>
+            </Box>
             <Stepper activeStep={activeStep}>
                 {itemProps.steps?.map((label) => {
                     return (

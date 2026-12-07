@@ -83,8 +83,8 @@ const donorColumns: GridColDef[] = [
 ];
 
 const donorFA = [
-    { label: 'First name', id: 'firstName' },
-    { label: 'Last name', id: 'lastName' },
+    { label: 'First name', id: 'firstName', required: true },
+    { label: 'Last name', id: 'lastName', required: true },
     { label: 'Email', id: 'email' },
     { label: 'Address', id: 'address' },
     { label: 'Location', id: 'location' },
@@ -92,9 +92,9 @@ const donorFA = [
 ];
 
 const donationFA = [
-    { label: 'Date', id: 'date', type: 'date' },
-    { label: 'Amount', id: 'amount' },
-    { label: 'Campaign', id: 'campaign', type: 'select', options: [{ value: 'online' }, { value: 'check' }, { value: 'GoFundMe 2022' }] },
+    { label: 'Date', id: 'date', type: 'date', required: true },
+    { label: 'Amount', id: 'amount', required: true },
+    { label: 'Campaign', id: 'campaign', type: 'select', options: [{ value: 'online' }, { value: 'check' }, { value: 'GoFundMe 2022' }, { value: 'cash' }, { value: 'Donate to Relic' }], required: true },
     { label: 'Recognition name', id: 'recognitionName' },
     { label: 'Comment', id: 'comment' }
 ];

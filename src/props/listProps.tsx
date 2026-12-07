@@ -33,8 +33,8 @@ const listColumns: GridColDef[] = [
 ];
 
 const initialListFieldsArray = [
-    { label: 'Name', id: 'name' },
-    { label: 'Source', id: 'source', type: 'select', options: [{ value: 'donors' }, { value: 'subscribers' }, { value: 'musicians' }] }
+    { label: 'Name', id: 'name', required: true, placeholder: 'e.g. Subscribers in Washington DC area' },
+    { label: 'Source', id: 'source', type: 'select', options: [{ value: 'donors' }, { value: 'subscribers' }, { value: 'musicians' }], required: true }
 ]
 
 const initialFields = {

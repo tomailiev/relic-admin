@@ -41,12 +41,12 @@ const fields = {
 };
 
 const photoFA = [
-    { label: 'title', id: 'title', multiline: true },
+    { label: 'title', id: 'title', multiline: true, required: true },
+    { label: 'caption', id: 'caption', required: true },
     { label: 'photo credit', id: 'pc' },
-    { label: 'caption', id: 'caption' }
 ];
 
-const photoFilesFA = [{ label: 'Photo', id: 'path', type: 'file', path: `${collections.images}/public/original`, displayName: 'imgSrc' }];
+const photoFilesFA = [{ label: 'Photo (4MB max size)', id: 'path', type: 'file', path: `${collections.images}/public/original`, displayName: 'imgSrc', required: true, }];
 
 const photoProps: ItemWithFields & ItemWithFileFields = {
     itemType: 'photos',

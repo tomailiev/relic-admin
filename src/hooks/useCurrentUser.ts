@@ -14,6 +14,7 @@ export function useCurrentUser() {
 
       if (user) {
         const userProfile = await downloadOneDoc("users", user.uid);
+        // const orgProfile = await downloadOneDoc('organizations', userProfile.orgId);
         setProfile(userProfile || null);
       } else {
         setProfile(null);
