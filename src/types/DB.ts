@@ -250,7 +250,8 @@ export interface UserData {
     displayName: string,
     role: string,
     id?: string,
-    email: string
+    email: string,
+    orgId: string
 }
 
 export interface Status {
@@ -308,7 +309,8 @@ export type ItemTypeMap = {
     'users': UserData,
     'tasks': Task,
     'tasksWithNewUsers': TaskWithNewUsers,
-    'stripeCharges': StripeCharge
+    'stripeCharges': StripeCharge,
+    'organizations': Organization
 };
 
 export type DeschematifiedItemTypeMap = {
@@ -333,3 +335,30 @@ export interface SubscriberCampaignStat {
     unsubscribe: boolean,
     spam: boolean
 };
+
+export interface Organization {
+    name: string,
+    slug: string,
+    id: string
+    status: 'active' | 'disabled',
+    modules: {
+        accounting: boolean,
+        cms: boolean,
+        crm: boolean,
+        email: boolean,
+        workflow: boolean
+    },
+    contact: {
+        email: string,
+        phone: string,
+        website?: string
+    },
+    branding: {
+        logoUrl?: string,
+        primaryColor: string
+    },
+    billing: {
+        stripeCustomerId: string | null
+    },
+    allowedSenders: string[]
+}
