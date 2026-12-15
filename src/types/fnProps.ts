@@ -32,7 +32,8 @@ export interface ItemProps {
     schematifyFn?: (item: any) => {},
     deschematifyFn?: (item: any) => {},
     item?: AnyItemType,
-    specialColumns?: GridColDef[]
+    specialColumns?: GridColDef[],
+    systemType?: string
 };
 
 export interface ItemWithFields extends ItemProps {

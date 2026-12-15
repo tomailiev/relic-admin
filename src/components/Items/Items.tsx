@@ -7,7 +7,7 @@ import { ItemTypeMap } from "../../types/DB";
 import { ItemProps } from "../../types/fnProps";
 
 
-const Items = <T extends keyof ItemTypeMap>({ itemType, columns, sorting, pageSize, pageSizeOptions, actionBox }: { itemType: T } & ItemProps) => {
+const Items = <T extends keyof ItemTypeMap>({ itemType, columns, sorting, pageSize, pageSizeOptions, actionBox, systemType }: { itemType: T } & ItemProps) => {
 
     const items = useLoaderData() as ItemTypeMap[T][] | null;
 
@@ -17,11 +17,11 @@ const Items = <T extends keyof ItemTypeMap>({ itemType, columns, sorting, pageSi
                 <Typography variant="h3" my={5} textTransform={'capitalize'}>
                     {itemType}
                 </Typography>
-                <NavLink to={`/${itemType}/add`} >
+                {(!systemType || systemType !== 'read-only') && <NavLink to={`/${itemType}/add`} >
                     <Button variant="contained" endIcon={<AddIcon />}>
                         New...
                     </Button>
-                </NavLink>
+                </NavLink>}
             </Container>
             <Container maxWidth="lg" sx={{ my: 3 }}>
                 {actionBox && actionBox}

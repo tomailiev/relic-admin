@@ -45,6 +45,7 @@ const stripeChargeColumns: GridColDef[] = [
 
 const stripeChargeProps: ItemProps = {
     itemType: 'stripeCharges',
+    systemType: 'read-only',
     name: 'stripeChargeId',
     columns: stripeChargeColumns,
     sorting: { field: 'donationDate', sort: 'desc' },
