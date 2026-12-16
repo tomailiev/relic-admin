@@ -13,22 +13,25 @@ import AddFileDialog from "./AddFileDialog";
 import FilesDialog from "./FilesDialog";
 
 const options = [
-    { value: 'attachment' },
-    { value: 'button' },
+    { type: 'label', value: 'Sectional' },
+    { value: 'header' },
+    { value: 'footer' },
+    { value: 'section' },
     { value: 'column' },
+    { type: 'label', value: 'Campaign' },
+    { value: 'button' },
     { value: 'divider' },
     { value: 'event' },
     { value: 'font' },
-    { value: 'footer' },
-    { value: 'header' },
     { value: 'image' },
     { value: 'preview' },
-    { value: 'raw' },
-    { value: 'section' },
-    { value: 'signature' },
     { value: 'text' },
     { value: 'title' },
     { value: 'video' },
+    { type: 'label', value: 'Personal' },
+    { value: 'attachment' },
+    { value: 'raw' },
+    { value: 'signature' },
     // 'spacer'
 ];
 
@@ -52,7 +55,7 @@ const EditCampaignContent = ({ itemType, fieldsArray, }: ItemWithFields) => {
     const { setError } = useContext(ErrorContext);
     const fSubmit = fetcher.submit;
 
-    useEffect(() => {        
+    useEffect(() => {
         fSubmit(JSON.stringify({ components: componentList }), { method: 'post', encType: 'application/json' });
     }, [componentList, fSubmit]);
 

@@ -8,7 +8,7 @@ import { ItemProps } from "../../types/fnProps";
 import { ItemTypeMap } from "../../types/DB";
 import hasProperty from "../../vars/hasProperty";
 
-const ItemRoute = <T extends keyof ItemTypeMap>({ name, itemType }: { itemType: T } & ItemProps) => {
+const ItemRoute = <T extends keyof ItemTypeMap>({ name, itemType, systemType }: { itemType: T } & ItemProps) => {
 
 
     const [modalOpen, setModalOpen] = useState(false);
@@ -25,7 +25,7 @@ const ItemRoute = <T extends keyof ItemTypeMap>({ name, itemType }: { itemType: 
             ? <>
                 <DeleteDialog open={modalOpen} setOpen={setModalOpen} name={hasProperty(item, name) && typeof item[name] === 'string' ? item[name] : ''} handleDelete={handleDelete} />
                 <ItemSwitch itemType={itemType} item={item} setEditable={setIsEditable} />
-                <Box sx={{ display: 'flex', flexDirection: 'row', px: 4, py: 1 }}>
+                {(!systemType || systemType !== 'read-only') && <Box sx={{ display: 'flex', flexDirection: 'row', px: 4, py: 1 }}>
                     <Button
                         color="inherit"
                         // disabled={activeStep === 0}
@@ -40,7 +40,7 @@ const ItemRoute = <T extends keyof ItemTypeMap>({ name, itemType }: { itemType: 
                             Edit
                         </Button>
                     </NavLink>}
-                </Box>
+                </Box>}
             </>
             : <NoResource itemType={itemType} />
     );

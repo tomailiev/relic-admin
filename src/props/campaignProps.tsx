@@ -43,10 +43,10 @@ const campaignFields = {
 };
 
 const campaignsFA = [
-    { label: 'Subject', id: 'subject', },
+    { label: 'Subject', id: 'subject', required: true },
     {
         label: 'To', id: 'to', type: 'select', options: [{ value: 'All subscribers' }, { type: 'label', value: 'Donor Tiers' }, { value: 'Zeus & Hera $10,000+' }, { value: 'Apollo $5000+' }, { value: 'Hermes $1000+' }, { value: 'Artemis $500+' }, { value: 'Dionysus $250+' }, { value: 'Muse $0+' }, { type: 'label', value: 'Custom Lists' }
-        ]
+        ], required: true
     },
     {
         label: 'From', id: 'from', type: 'select', options: [
@@ -57,7 +57,7 @@ const campaignsFA = [
             { value: 'cullen@relicensemble.org' },
             { value: 'aniela@relicensemble.org' },
             { value: 'kako@relicensemble.org' },
-        ]
+        ], required: true
     },
 ];
 

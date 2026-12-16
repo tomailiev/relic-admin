@@ -9,7 +9,7 @@ import UpdateProfileDialog from "./UpdateProfileDialog";
 import { UserData } from "../../types/DB";
 
 const UserProfile = () => {
-  const { currentUser } = useContext(UserContext);
+  const { currentUser, organization } = useContext(UserContext);
   const { setError } = useContext(ErrorContext);
   const [fileUploadOpen, setFileUploadOpen] = useState(false);
   const [profileUpdateOpen, setProfileUpdateOpen] = useState(false);
@@ -161,6 +161,16 @@ const UserProfile = () => {
 
               <Typography variant="body1">
                 {userData.displayName}
+              </Typography>
+
+            </Box>
+            <Box>
+              <Typography variant="body2" color="text.secondary">
+                Organization
+              </Typography>
+
+              <Typography variant="body1">
+                {organization?.name}
               </Typography>
 
             </Box>

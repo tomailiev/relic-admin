@@ -4,7 +4,7 @@ import { getMap } from "../../utils/google-maps/getMap";
 import { DataGrid, GridColDef } from "@mui/x-data-grid";
 import DonorFields from "./DonorFields";
 import ThankDialog from "./ThankDialog";
-import { useActionData, useFetcher, useLocation, useSubmit } from "react-router-dom";
+import { Link, useActionData, useFetcher, useLocation, useSubmit } from "react-router-dom";
 import ErrorContext from "../../context/ErrorContext";
 import { getTier } from "../../vars/getTier";
 import { reduceDonations } from "../../vars/reduceDonations";
@@ -19,8 +19,28 @@ const DonorItem = ({ item }: DonorItemProps) => {
         { field: 'date', headerName: 'Date', flex: 1 },
         {
             field: 'amount',
-            headerName: 'Amount',
+            headerName: 'Gross Amount',
             valueFormatter: (params) => `$${params.value}`,
+            flex: 1
+        },
+        {
+            field: 'fees',
+            headerName: 'Fees',
+            valueFormatter: ({ value }) => value ? `$${value}` : '',
+            flex: 1
+        },
+        {
+            field: 'stripeChargeId',
+            headerName: 'Charge',
+            renderCell: (params) => {
+                return (
+                    params.row.stripeChargeId 
+                    ? <Link to={`/stripeCharges/${params.row.stripeChargeId}`}>
+                            View
+                    </Link>
+                    : ''
+                )
+            },
             flex: 1
         },
         { field: 'campaign', headerName: 'Campaign', flex: 1 },
@@ -126,7 +146,7 @@ const DonorItem = ({ item }: DonorItemProps) => {
                             : <Container disableGutters sx={{ width: '100%', height: '300px', borderRadius: '4px' }} >
                                 <Typography>No map data available</Typography>
                             </Container>
-                    }
+                        }
                     </Grid>
                     <Grid item md={6}>
                         <DonorFields donor={item} />

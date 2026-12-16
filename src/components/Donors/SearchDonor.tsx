@@ -1,4 +1,4 @@
-import { Autocomplete, Box, Button, Paper, TextField } from "@mui/material";
+import { Autocomplete, Box, Button, Paper, TextField, Typography } from "@mui/material";
 import { ChangeEvent, SyntheticEvent, useState } from "react";
 // @ts-ignore
 import { useHits, useSearchBox } from "react-instantsearch";
@@ -53,6 +53,7 @@ const SearchDonor = ({ handleDonor }: {handleDonor: (data: { objectID: string } 
                 renderInput={(params) => <TextField {...params} value={inputValue} onChange={setQuery} label="Search donors" />}
                 onChange={handleChange}
             />
+            <Typography mt={5}>Search for existing donors by name or email here. New donor button will be enabled after typing 4 characters.</Typography>
         </Paper>
 
     );

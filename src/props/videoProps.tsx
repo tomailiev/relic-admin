@@ -37,12 +37,12 @@ const initialVideoFA = [
 ]
 
 const videoFA = [
-    { label: 'Featured priority', id: 'featured', type: 'number' },
-    { label: 'Title', id: 'title' },
-    { label: 'YouTube Id', id: 'youtubeId' },
-    { label: 'Thumbail Url', id: 'thumbnail' },
-    { label: 'Program', id: 'program', type: 'select', options: [{ value: 'Autumn Rising' }, { value: 'Winter Oasis' }, { value: 'Enchanted Forest' }, { value: 'At the Temple of Juno' }, { value: 'Into the Underworld' }, { value: 'The Dawn of Time' }] },
-    { label: 'Category', id: 'category', type: 'select', options: [{ value: 'full concert' }, { value: 'live' }, { value: 'studio' }] }
+    { label: 'Featured priority', id: 'featured', type: 'number', required: true },
+    { label: 'Title', id: 'title', required: true },
+    { label: 'YouTube Id', id: 'youtubeId', required: true },
+    { label: 'Thumbail Url', id: 'thumbnail', required: true },
+    { label: 'Program', id: 'program', type: 'select', options: [{ value: 'Autumn Rising' }, { value: 'Winter Oasis' }, { value: 'Enchanted Forest' }, { value: 'At the Temple of Juno' }, { value: 'Into the Underworld' }, { value: 'The Dawn of Time' }, { value: 'The Spheres' }, { value: 'The Odyssey' }, { value: 'The Blood of the Rose' }], required: true },
+    { label: 'Category', id: 'category', type: 'select', options: [{ value: 'full concert' }, { value: 'live' }, { value: 'studio' }], required: true }
 ];
 
 const fields = {

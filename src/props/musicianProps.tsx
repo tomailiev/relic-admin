@@ -37,32 +37,32 @@ const musicianColumns: GridColDef[] = [
 
 const fields = {
     bio: '',
-    featured: '',
+    // featured: '',
     name: '',
     newTitle: '',
     pic: '',
     chair: '',
     firstName: '',
     lastName: '',
-    email: '',
-    phone: '',
+    // email: '',
+    // phone: '',
     isCurrent: false
 };
 
 const musicianFA = [
-    { label: 'Bio', id: 'bio', multiline: true },
-    { label: 'Name', id: 'name' },
-    { label: 'First name', id: 'firstName' },
-    { label: 'Last name', id: 'lastName' },
-    { label: 'Email', id: 'email' },
-    { label: 'Phone #', id: 'phone' },
-    { label: 'Is in current season', id: 'isCurrent', type: 'select', options: [{ value: 1, display: 'Yes' }, { value: 0, display: 'No' }] },
-    { label: 'Featured in season', id: 'featured', type: 'number' },
-    { label: 'Title/Instrument', id: 'newTitle' },
+    { label: 'Bio', id: 'bio', multiline: true, required: true },
+    { label: 'Name', id: 'name', required: true },
+    { label: 'First name', id: 'firstName', required: true },
+    { label: 'Last name', id: 'lastName', required: true },
+    // { label: 'Email', id: 'email' },
+    // { label: 'Phone #', id: 'phone' },
+    // { label: 'Featured in season', id: 'featured', type: 'number' },
+    { label: 'Title/Instrument', id: 'newTitle', required: true },
+    { label: 'Is in current season', id: 'isCurrent', type: 'select', options: [{ value: 1, display: 'Yes' }, { value: 0, display: 'No' }], required: true },
     { label: 'Chair', id: 'chair' }
 ];
 
-const musicianFilesFA = [{ label: 'Avatar', id: 'pic', type: 'file', path: `${collections.images}/musicians`, displayName: 'imgSrc' }];
+const musicianFilesFA = [{ label: 'Avatar', id: 'pic', type: 'file', path: `${collections.images}/musicians`, displayName: 'imgSrc', required: true }];
 
 const musicianProps: ItemWithFields & ItemWithFileFields = {
     itemType: 'musicians',

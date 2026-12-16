@@ -42,9 +42,9 @@ const fields = {
 };
 
 const logFA = [
-    { label: 'Date', id: 'date', type: 'date' },
-    { label: 'Number of Hours', id: 'hours', type: 'number' },
-    { label: 'Description', id: 'description' }
+    { label: 'Date', id: 'date', type: 'date', required: true },
+    { label: 'Number of Hours', id: 'hours', type: 'number', required: true },
+    { label: 'Description', id: 'description', placeholder: 'Description of work accomplished. If left blank select task worked on next.' }
 ];
 
 const logProps: ItemWithFields & ItemWithDataColumns = {
