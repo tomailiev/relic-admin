@@ -35,31 +35,46 @@ const ThankDialog = ({ open, setOpen, donationInfo, handleSend, }: CommonDialog 
                         .replaceAll('\\n', '\n')
                         .replaceAll('{recognitionName}', donationInfo?.recognitionName || '')
                         .replaceAll('{amount}', donationInfo?.amount.toString() || '')
-                        .replaceAll('{email}', donationInfo?.email || '');
+                        .replaceAll('{email}', donationInfo?.email || '')
+                        .replaceAll('{address}', donationInfo?.address || '')
+                        .replaceAll('{date}', donationInfo?.date || '')
+                        .replaceAll('{campaign}', donationInfo?.campaign || '');
                 case 'Artemis $500+':
                     return donationInfo?.content['Artemis']
                         .replaceAll('\\n', '\n')
                         .replaceAll('{recognitionName}', donationInfo?.recognitionName || '')
                         .replaceAll('{amount}', donationInfo?.amount.toString() || '')
-                        .replaceAll('{email}', donationInfo?.email || '');
+                        .replaceAll('{email}', donationInfo?.email || '')
+                        .replaceAll('{address}', donationInfo?.address || '')
+                        .replaceAll('{date}', donationInfo?.date || '')
+                        .replaceAll('{campaign}', donationInfo?.campaign || '');
                 case 'Hermes $1000+':
                     return donationInfo?.content['Hermes']
                         .replaceAll('\\n', '\n')
                         .replaceAll('{recognitionName}', donationInfo?.recognitionName || '')
                         .replaceAll('{amount}', donationInfo?.amount.toString() || '')
-                        .replaceAll('{email}', donationInfo?.email || '');
+                        .replaceAll('{email}', donationInfo?.email || '')
+                        .replaceAll('{address}', donationInfo?.address || '')
+                        .replaceAll('{date}', donationInfo?.date || '')
+                        .replaceAll('{campaign}', donationInfo?.campaign || '');
                 case 'Apollo $5000+':
                     return donationInfo?.content['Apollo']
                         .replaceAll('\\n', '\n')
                         .replaceAll('{recognitionName}', donationInfo?.recognitionName || '')
                         .replaceAll('{amount}', donationInfo?.amount.toString() || '')
-                        .replaceAll('{email}', donationInfo?.email || '');
+                        .replaceAll('{email}', donationInfo?.email || '')
+                        .replaceAll('{address}', donationInfo?.address || '')
+                        .replaceAll('{date}', donationInfo?.date || '')
+                        .replaceAll('{campaign}', donationInfo?.campaign || '');
                 default:
                     return donationInfo?.content['generic']
                         .replaceAll('\\n', '\n')
                         .replaceAll('{recognitionName}', donationInfo?.recognitionName || '')
                         .replaceAll('{amount}', donationInfo?.amount.toString() || '')
-                        .replaceAll('{email}', donationInfo?.email || '');
+                        .replaceAll('{email}', donationInfo?.email || '')
+                        .replaceAll('{address}', donationInfo?.address || '')
+                        .replaceAll('{date}', donationInfo?.date || '')
+                        .replaceAll('{campaign}', donationInfo?.campaign || '');
             }
         }
         setContent(getThankYouContent(draftContent) || '');
