@@ -1,15 +1,18 @@
 import { LoaderFunctionArgs } from "react-router-dom";
 import { downloadDocsV2, downloadOneDoc, getLink } from "../utils/firebase/firebase-functions";
 import { deschematifyEvent } from "../vars/deschematifyEvent";
+import { orgContext } from "../utils/react-router/routerContext";
 
-export default async function eventItemLoader({ params }: LoaderFunctionArgs) {
+export default async function eventItemLoader({ params, context }: LoaderFunctionArgs) {
+    const orgId = context.get(orgContext);
+
     const docId = params.eventId
     if (!docId) {
         return { error: true, severity: 'error', message: 'No ID' };
     }
-    const doc = await downloadOneDoc('events', docId);
+    const doc = await downloadOneDoc('events', docId, orgId);
     if (!doc) return null;
-    const musicians = await downloadDocsV2('musicians');
+    const musicians = await downloadDocsV2('musicians', undefined, orgId);
     const newMusicians = doc.musicians?.length
         ? doc.musicians
         : null;

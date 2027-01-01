@@ -62,10 +62,15 @@ interface LimitOption {
 
 function downloadDocsV2<K extends keyof ItemTypeMap>(
     col: K,
-    options?: (ConditionOption | SortingOption | LimitOption)[]
+    options?: (ConditionOption | SortingOption | LimitOption)[],
+    orgId?: string
 ): Promise<ItemTypeMap[K][] | null>
 
-function downloadDocsV2(col: string, options?: (ConditionOption | SortingOption | LimitOption)[]) {
+function downloadDocsV2(
+    col: string,
+    options?: (ConditionOption | SortingOption | LimitOption)[],
+    orgId?: string
+) {
     const queryConditions = options?.map(c => (
         c.type === 'condition'
             ? where(...c.value)
@@ -73,7 +78,14 @@ function downloadDocsV2(col: string, options?: (ConditionOption | SortingOption 
                 ? orderBy(...c.value)
                 : limit(c.value)
     )) || [];
-    const q = query(collection(db, col), ...queryConditions);
+
+    console.log(orgId);
+    
+    const collectionRef = orgId
+        ? collection(db, 'organizations', orgId, col)
+        : collection(db, col);
+
+    const q = query(collectionRef, ...queryConditions);
 
     return getDocs(q)
         .then((qSnap) => {
@@ -85,14 +97,17 @@ function downloadDocsV2(col: string, options?: (ConditionOption | SortingOption 
                 }
             });
             return docs.length ? docs : null;
-        })
+        });
 }
 
-function downloadOneDoc<K extends keyof ItemTypeMap>(col: K, id: string): Promise<ItemTypeMap[K]>
+function downloadOneDoc<K extends keyof ItemTypeMap>(col: K, id: string, orgId?: string): Promise<ItemTypeMap[K]>
 
-function downloadOneDoc(col: string, id: string) {
+function downloadOneDoc(col: string, id: string, orgId?: string) {
     // REVISE!!!
-    return getDoc(doc(db, col, id))
+    const docRef = orgId 
+        ? doc(db, 'organizations', orgId, col, id)
+        : doc(db, col, id); 
+    return getDoc(docRef)
         .then(item => {
             if (!item.data()) return null;
 

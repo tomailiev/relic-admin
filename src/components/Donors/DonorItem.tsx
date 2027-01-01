@@ -4,12 +4,11 @@ import { getMap } from "../../utils/google-maps/getMap";
 import { DataGrid, GridColDef } from "@mui/x-data-grid";
 import DonorFields from "./DonorFields";
 import ThankDialog from "./ThankDialog";
-import { Link, useActionData, useFetcher, useLocation, useSubmit } from "react-router-dom";
+import { Link, SubmitTarget, useActionData, useFetcher, useLocation, useSubmit } from "react-router-dom";
 import ErrorContext from "../../context/ErrorContext";
 import { getTier } from "../../vars/getTier";
 import { reduceDonations } from "../../vars/reduceDonations";
 import { DonorItemProps } from "../../types/itemProps";
-import { SubmitTarget } from "react-router-dom/dist/dom";
 import { DonationInfo } from "../../types/dialog";
 
 

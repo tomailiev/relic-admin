@@ -200,19 +200,19 @@ export const clickReducer = (a: { email: string, timestamps: Timestamp[], links:
 }
 
 
-export const campaignStatSummarizer = (campaign: Campaign) => {
-    return campaign.sentTo.reduce((a: SubscriberCampaignStat[], c) => {
-        const email = c.email;
-        return a.concat({
-            email,
-            // delivered: campaign.delivered?.map(a => a.email).includes(email),
-            open: campaign.open?.map(a => a.email).includes(email),
-            click: campaign.click?.map(a => a.email).includes(email),
-            bounce: campaign.bounce?.map(a => a.email).includes(email),
-            reject: campaign.reject?.map(a => a.email).includes(email),
-            unsubscribe: campaign.unsubscribe?.map(a => a.email).includes(email),
-            spam: campaign.spam?.map(a => a.email).includes(email),
-        })
-    }, []);
-}
+// export const campaignStatSummarizer = (campaign: Campaign) => {
+//     return campaign.sentTo.reduce((a: SubscriberCampaignStat[], c) => {
+//         const email = c.email;
+//         return a.concat({
+//             email,
+//             // delivered: campaign.delivered?.map(a => a.email).includes(email),
+//             open: campaign.open?.map(a => a.email).includes(email),
+//             click: campaign.click?.map(a => a.email).includes(email),
+//             bounce: campaign.bounce?.map(a => a.email).includes(email),
+//             reject: campaign.reject?.map(a => a.email).includes(email),
+//             unsubscribe: campaign.unsubscribe?.map(a => a.email).includes(email),
+//             spam: campaign.spam?.map(a => a.email).includes(email),
+//         })
+//     }, []);
+// }
 

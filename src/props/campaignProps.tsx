@@ -8,7 +8,7 @@ import { ItemWithFields } from "../types/fnProps";
 const campaignColumns: GridColDef[] = [
     { field: 'subject', headerName: 'Subject', flex: 2 },
     { field: 'status', headerName: 'Status', flex: 1, valueGetter: ({ row }) => row.status ? 'Draft' : 'Sent' },
-    { field: 'datetime', headerName: 'Date', flex: 1, valueGetter: ({ row }) => row.datetime.toDate() },
+    { field: 'datetime', headerName: 'Date', flex: 1, valueGetter: ({ row }) => row.datetime?.toDate() },
     {
         field: 'edit',
         headerName: 'Stats',

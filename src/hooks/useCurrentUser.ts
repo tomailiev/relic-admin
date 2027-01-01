@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { downloadOneDoc } from "../utils/firebase/firebase-functions";
 import { auth } from "../utils/firebase/firebase-init";
 import { Organization, UserData } from "../types/DB";
+import { setCurrentOrgId } from "../utils/react-router/getOrganizationContext";
 
 export function useCurrentUser() {
   const [authUser, setAuthUser] = useState<User | null>(null);
@@ -18,8 +19,11 @@ export function useCurrentUser() {
         const orgProfile = await downloadOneDoc('organizations', userProfile.orgId);
         setProfile(userProfile || null);
         setOrganization(orgProfile);
+        setCurrentOrgId(userProfile.orgId);
       } else {
         setProfile(null);
+        setOrganization(null);
+        setCurrentOrgId(null);
       }
     });
   }, []);

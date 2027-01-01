@@ -2,13 +2,12 @@ import { Attachment, Email, Group, ShortText, Title } from "@mui/icons-material"
 import { Button, Container, Grid, List, ListItem, ListItemIcon, ListItemButton, ListItemText, Paper, Stack, ToggleButton, ToggleButtonGroup, Typography, Tooltip } from "@mui/material";
 import { Dispatch, MouseEvent, SetStateAction, useContext, useEffect, useState } from "react";
 import SendDialog from "./SendDialog";
-import { Link, useActionData, useSubmit } from "react-router-dom";
+import { Link, SubmitTarget, useActionData, useSubmit } from "react-router-dom";
 import TestDialog from "./TestDialog";
 import ErrorContext, { AppErrorType } from "../../context/ErrorContext";
 import StatsDialog from "./StatsDialog";
-import { openReducer, clickReducer, campaignStatSummarizer } from "../../props/campaignStatProps";
+import { openReducer, clickReducer,  } from "../../props/campaignStatProps";
 import { Campaign, statListType, SubscriberCampaignStat } from "../../types/DB";
-import { SubmitTarget } from "react-router-dom/dist/dom";
 
 
 const CampaignItem = ({ item, setEditable }: { item: Campaign, setEditable: Dispatch<SetStateAction<boolean>> }) => {
@@ -45,8 +44,7 @@ const CampaignItem = ({ item, setEditable }: { item: Campaign, setEditable: Disp
         setQuery(newQuery);
     }
 
-    const handleStatsDialogOpen = (name: string, list: statListType | SubscriberCampaignStat[]) => {
-        setStatsList(list);
+    const handleStatsDialogOpen = (name: string, campaignId: string) => {
         setStatsName(name);
         setStatsModalOpen(true);
     }
@@ -78,45 +76,45 @@ const CampaignItem = ({ item, setEditable }: { item: Campaign, setEditable: Disp
                             <Grid item xs={12} md={6} lg={2}>
                                 <Paper>
                                     <Typography variant="h6">Opened</Typography>
-                                    <Tooltip title={`${(item.open?.reduce(openReducer, []).length / item.sentTo?.length * 100).toFixed(1)}%`}>
-                                        <Button variant="text" onClick={() => handleStatsDialogOpen('unique open', item.open?.reduce(openReducer, []))} disabled={!(item.open?.length)}><Typography variant="body1">{item.open?.reduce(openReducer, []).length || 0}</Typography></Button>
+                                    <Tooltip title={`${(item.metrics.uniqueOpens / item.metrics.sentTo * 100).toFixed(1)}%`}>
+                                        <Button variant="text" onClick={() => handleStatsDialogOpen('unique open', item.id || '')} disabled={item.metrics.uniqueOpens === 0}><Typography variant="body1">{item.metrics.uniqueOpens}</Typography></Button>
                                     </Tooltip>
                                     /
-                                    <Button variant="text" onClick={() => handleStatsDialogOpen('open', item.open)} disabled={!(item.open?.length)}><Typography variant="body1">{item.open?.length || 0}</Typography></Button>
+                                    <Button variant="text" onClick={() => handleStatsDialogOpen('open', item.id || '')} disabled={item.metrics.opens === 0}><Typography variant="body1">{item.metrics.opens}</Typography></Button>
                                 </Paper>
                             </Grid>
                             <Grid item xs={12} md={6} lg={2}>
                                 <Paper>
                                     <Typography variant="h6">Clicked</Typography>
-                                    <Tooltip title={`${(item.click?.reduce(clickReducer, []).length / item.sentTo?.length * 100).toFixed(1)}%`}>
-                                        <Button variant="text" onClick={() => handleStatsDialogOpen('unique click', item.click?.reduce(clickReducer, []))} disabled={!(item.click?.length)}><Typography variant="body1">{item.click?.reduce(clickReducer, []).length || 0}</Typography></Button>
+                                    <Tooltip title={`${(item.metrics.uniqueClicks / item.metrics.sentTo * 100).toFixed(1)}%`}>
+                                        <Button variant="text" onClick={() => handleStatsDialogOpen('unique click', item.id || '')} disabled={item.metrics.uniqueClicks === 0}><Typography variant="body1">{item.metrics.uniqueClicks}</Typography></Button>
                                     </Tooltip>
                                     /
-                                    <Button variant="text" onClick={() => handleStatsDialogOpen('click', item.click)} disabled={!(item.click?.length)}><Typography variant="body1">{item.click?.length || 0}</Typography></Button>
+                                    <Button variant="text" onClick={() => handleStatsDialogOpen('click', item.id || '')} disabled={item.metrics.clicks === 0}><Typography variant="body1">{item.metrics.clicks}</Typography></Button>
                                 </Paper>
                             </Grid>
                             <Grid item xs={12} md={6} lg={2}>
                                 <Paper>
                                     <Typography variant="h6">Rejected</Typography>
-                                    <Button variant="text" onClick={() => handleStatsDialogOpen('reject', item.reject)} disabled={!(item.reject?.length)}><Typography variant="body1">{item.reject?.length || 0}</Typography></Button>
+                                    <Button variant="text" onClick={() => handleStatsDialogOpen('reject', item.id || '')} disabled={item.metrics.reject === 0}><Typography variant="body1">{item.metrics.reject}</Typography></Button>
                                 </Paper>
                             </Grid>
                             <Grid item xs={12} md={6} lg={2}>
                                 <Paper>
                                     <Typography variant="h6">Bounced</Typography>
-                                    <Button variant="text" onClick={() => handleStatsDialogOpen('bounce', item.bounce)} disabled={!(item.bounce?.length)}><Typography variant="body1">{item.bounce?.length || 0}</Typography></Button>
+                                    <Button variant="text" onClick={() => handleStatsDialogOpen('bounce', item.id || '')} disabled={item.metrics.bounce === 0}><Typography variant="body1">{item.metrics.bounce}</Typography></Button>
                                 </Paper>
                             </Grid>
                             <Grid item xs={12} md={6} lg={2}>
                                 <Paper>
                                     <Typography variant="h6">Unsubscribed</Typography>
-                                    <Button variant="text" onClick={() => handleStatsDialogOpen('unsubscribe', item.unsubscribe)} disabled={!(item.unsubscribe?.length)}><Typography variant="body1">{item.unsubscribe?.length || 0}</Typography></Button>
+                                    <Button variant="text" onClick={() => handleStatsDialogOpen('unsubscribe', item.id || '')} disabled={item.metrics.unsubscribe === 0}><Typography variant="body1">{item.metrics.unsubscribe}</Typography></Button>
                                 </Paper>
                             </Grid>
                             <Grid item xs={12} md={6} lg={2}>
                                 <Paper>
                                     <Typography variant="h6">Spam</Typography>
-                                    <Button variant="text" onClick={() => handleStatsDialogOpen('spam', item.spam)} disabled={!(item.spam?.length)}><Typography variant="body1">{item.spam?.length || 0}</Typography></Button>
+                                    <Button variant="text" onClick={() => handleStatsDialogOpen('spam', item.id || '')} disabled={item.metrics.spam === 0}><Typography variant="body1">{item.metrics.spam}</Typography></Button>
                                 </Paper>
                             </Grid>
                         </Grid>
@@ -138,12 +136,12 @@ const CampaignItem = ({ item, setEditable }: { item: Campaign, setEditable: Disp
                                     </ListItemIcon>
                                     <ListItemText primary={getPreviewText()} />
                                 </ListItem>
-                                {item.sentTo?.length
+                                {/* {item.metrics.sentTo
                                     ? <ListItemButton onClick={() => handleStatsDialogOpen('full', campaignStatSummarizer(item))}>
                                         <ListItemIcon>
                                             <Group />
                                         </ListItemIcon>
-                                        <ListItemText primary={`${item.to} (${item.sentTo?.length || '0'})`} />
+                                        <ListItemText primary={`${item.to} (${item.metrics.sentTo})`} />
                                     </ListItemButton>
                                     : <Link to={item.to === 'All subscribers' ? '/subscribers' : `/lists/${item.to}`}>
                                         <ListItemButton>
@@ -153,7 +151,7 @@ const CampaignItem = ({ item, setEditable }: { item: Campaign, setEditable: Disp
                                             <ListItemText primary={item.to === 'All subscribers' ? 'All subscribers' : `List: ${item.to}`} />
                                         </ListItemButton>
                                     </Link>
-                                }
+                                } */}
                                 <ListItem>
                                     <ListItemIcon>
                                         <Email />

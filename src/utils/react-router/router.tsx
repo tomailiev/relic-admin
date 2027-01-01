@@ -2,7 +2,7 @@ import Home from '../../components/Home/Home';
 import ErrorPage from '../../components/Common/ErrorPage';
 // import Index from '../../components/Index/Index';
 import LogIn from '../../components/LogIn/LogIn';
-import { createBrowserRouter, RouteObject } from 'react-router-dom';
+import { createBrowserRouter, RouteObject, RouterContextProvider } from 'react-router-dom';
 import Register from '../../components/Register/Register';
 import VerifyReset from '../../components/VerifyReset/VerifyReset';
 import signInAction from '../../actions/user/signInAction';
@@ -29,6 +29,8 @@ import indexLoader from '../../loaders/indexLoader';
 import IndexPage from '../../components/Index/IndexPage';
 import taskStatusUpdateAction from '../../actions/task/taskStatusUpdateAction';
 import stripeChargeRouter from './stripeChargeRouter';
+import { orgContext } from './routerContext';
+import { getCurrentOrgId } from './getOrganizationContext';
 
 const routes: RouteObject[] = [
   {
@@ -89,9 +91,17 @@ const routes: RouteObject[] = [
       ...stripeChargeRouter
     ]
   }
-]
+];
 
-const router = createBrowserRouter(routes);
+const router = createBrowserRouter(routes, {
+  getContext() {
+        const context = new RouterContextProvider();
+
+        context.set(orgContext, getCurrentOrgId());
+
+        return context;
+    }
+});
 
 
 export default router;
