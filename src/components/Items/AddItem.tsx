@@ -1,6 +1,6 @@
 import { Box, Button, Paper, Step, StepLabel, Stepper, Typography } from "@mui/material"
 import { useContext, useEffect, useState } from "react";
-import { useActionData, useLocation, useSubmit } from "react-router-dom";
+import { SubmitTarget, useActionData, useLocation, useSubmit } from "react-router-dom";
 import ErrorContext, { AppErrorType } from "../../context/ErrorContext";
 import ItemSwitch from "./ItemSwitch";
 import AddForm from "../Forms/AddForm";
@@ -12,7 +12,6 @@ import LoadingContext from "../../context/LoadingContext";
 import FilterData from "../Forms/FilterData";
 import { ItemWithAllProps } from "../../types/fnProps";
 import { AnyItemType } from "../../types/DB";
-import { SubmitTarget } from "react-router-dom/dist/dom";
 import hasProperty from "../../vars/hasProperty";
 
 

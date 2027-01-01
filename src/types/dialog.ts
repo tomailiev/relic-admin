@@ -12,11 +12,14 @@ export interface ActionDialog extends CommonDialog {
 export interface DonationInfo {
     index: number;
     email: string;
+    address?: string;
     subject: string;
     content: { [key: string]: string; };
     tier: string;
     recognitionName: string;
     amount: number;
+    campaign: string;
+    date: string;
     acknowledged?: {
         to: string;
         from: string;

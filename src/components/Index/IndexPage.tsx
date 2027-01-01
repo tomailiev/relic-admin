@@ -1,11 +1,10 @@
 import { useContext, useEffect, useState } from "react";
 import { Box, Typography, Button, FormControl, InputLabel, Select, MenuItem, SelectChangeEvent } from "@mui/material";
-import { useNavigate, useLoaderData, useSubmit } from "react-router-dom";
+import { useNavigate, useLoaderData, useSubmit, SubmitTarget } from "react-router-dom";
 import UserContext from "../../context/UserContext";
 import { Log, Task } from "../../types/DB";
 import TaskAccordion from "./TaskAccordion";
 import StatusEntryDialog from "../Tasks/StatusEntryDialog";
-import { SubmitTarget } from "react-router-dom/dist/dom";
 import sortLogs from "../../vars/sortLogs";
 import sortTasks from "../../vars/sortTasks";
 import IndexLog from "./IndexLog";
